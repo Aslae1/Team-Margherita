@@ -1,0 +1,269 @@
+
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Dreamy Cloud Background */
+    .clouds {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      filter: blur(15px);
+    }
+
+    .cloud:nth-child(1) {
+      width: 200px;
+      height: 60px;
+      top: 20%;
+      left: 10%;
+      animation: float 25s linear infinite;
+    }
+
+    .cloud:nth-child(2) {
+      width: 300px;
+      height: 100px;
+      top: 30%;
+      right: 15%;
+      animation: float 30s linear infinite reverse;
+    }
+
+    .cloud:nth-child(3) {
+      width: 250px;
+      height: 80px;
+      top: 60%;
+      left: 25%;
+      animation: float 35s linear infinite;
+    }
+
+    /* Sun */
+    .sun {
+      position: fixed;
+      top: 5%;
+      right: 10%;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, #ffde00, #ff8c00);
+      border-radius: 50%;
+      box-shadow: 0 0 50px #ffde00;
+      z-index: -1;
+      animation: pulse 4s ease-in-out infinite alternate;
+    }
+
+    /* Floating Bubbles */
+    .bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+      animation: floatUp 15s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(50px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes floatUp {
+      0% { 
+        transform: translateY(100vh) scale(0.5); 
+        opacity: 0;
+      }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { 
+        transform: translateY(-100px) scale(1.2); 
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .controls {
+      margin: 25px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button {
+      font-size: 16px;
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2196f3, #1976d2);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(33, 150, 243, 0.4);
+    }
+
+    button:disabled {
+      background: linear-gradient(135deg, #aaa, #888);
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .recordings {
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .voice-entry {
+      padding: 15px;
+      background: rgba(241, 248, 255, 0.7);
+      margin-bottom: 15px;
+      border-radius: 15px;
+      border-left: 4px solid #2196f3;
+      transition: all 0.3s;
+      backdrop-filter: blur(5px);
+    }
+
+    .voice-entry:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .voice-entry h3 {
+      margin: 0 0 5px 0;
+      color: #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .voice-entry small {
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    .voice-entry audio {
+      margin-top: 12px;
+      width: 100%;
+      border-radius: 8px;
+      background: #f1f3f4;
+    }
+
+    .delete-btn {
+      background: linear-gradient(135deg, #f44336, #d32f2f);
+      padding: 8px 15px;
+      font-size: 14px;
+    }
+
+    input[type="text"] {
+      padding: 12px;
+      margin: 15px auto;
+      width: 80%;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      display: block;
+      background: rgba(255,255,255,0.8);
+      transition: all 0.3s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #2196f3;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+    }
+
+    .recording-indicator {
+      display: none;
+      align-items: center;
+      margin-top: 10px;
+      color: #e91e63;
+      font-weight: bold;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      background: #e91e63;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pulse 1.5s infinite;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+    }
+
+    .empty-state img {
+      width: 100px;
+      opacity: 0.7;
+      margin-bottom: 15px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.7; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    .btn-icon {
+      margin-right: 8px;
+      font-size: 1.1em;
+    }
+  

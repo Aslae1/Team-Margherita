@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopila - Family Bonding</title>
+    <link rel="stylesheet" href="style/2kidparentsignup.css">
+    <link rel="stylesheet" href="style/nav2.css">
+  
+</head>
+<body>
+
+
+ <div class="header2">
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="landingpage.html">Home</a></li>
+             
+            </ul>
+        </nav>
+    </div>
+
+    <div id="landing-page" class="page active">
+        <div class="background-pattern"></div>
+        <div class="bubbles" id="bubbles"></div>
+        <div class="leaves" id="leaves"></div>
+        
+        <div class="overlay">
+            <div class="container">
+                <header>
+                    <h1>Welcome to Kopila</h1>
+                    <p>Growing families together through meaningful connections 🌱</p>
+                </header>
+
+                <div class="role-selection">
+                    <div class="role-option">
+                        <h2>👶 I'm a Child</h2>
+                        <p>Join your family and connect with your parents</p>
+                        <div class="buttons">
+                            <button onclick="openModal('login', 'kid')">Login</button>
+                            <button onclick="openModal('signup', 'kid')">Sign Up</button>
+                        </div>
+                    </div>
+
+                    <div class="role-option">
+                        <h2>👨‍👩‍👧‍👦 I'm a Parent</h2>
+                        <p>Create your family space and connect with your children</p>
+                        <div class="buttons">
+                            <button onclick="openModal('login', 'parent')">Login</button>
+                            <button onclick="openModal('signup', 'parent')">Sign Up</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-container">
+            <div class="wave"></div>
+        </div>
+    </div>
+
+    <div id="parent-dashboard" class="page">
+        <div class="parent-dashboard">
+            <div class="dashboard-header">
+                <h1>👨‍👩‍👧‍👦 Parent Dashboard</h1>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="child-welcome">
+                <h2>Welcome, <span id="parent-name"></span>!</h2>
+                <p>This is your family dashboard where you can manage your family connections.</p>
+                <div id="family-members"></div>
+                <a href="parentdash.html">
+                    <button style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);">Manage Family</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="child-dashboard" class="page">
+        <div class="child-dashboard">
+            <div class="dashboard-header">
+                <h1>👶 My Family Space</h1>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="child-welcome">
+                <h2>Welcome, <span id="child-name"></span>!</h2>
+                <p>You're connected with your family. Here you can view activities, messages, and more!</p>
+                <div id="child-family-info"></div>
+                <a href="3homepage.html">
+                    <button style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);">View Family Activities</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2 id="login-title">Login</h2>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <input type="hidden" id="login-role">
+                <div class="form-group">
+                    <label for="login-email">📧 Email:</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">🔒 Password:</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit">Login to Kopila</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signup-modal')">&times;</span>
+            <h2 id="signup-title">Sign Up</h2>
+            <form id="signup-form" onsubmit="handleSignup(event)">
+                <input type="hidden" id="signup-role">
+                <div class="form-group">
+                    <label for="signup-name">👤 Full Name:</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">📧 Email:</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">🔒 Password:</label>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group" id="family-code-group" style="display: none;">
+                    <label for="family-code">👨‍👩‍👧‍👦 Family Code (optional):</label>
+                    <input type="text" id="family-code" placeholder="Enter family code if you have one">
+                </div>
+                <button type="submit">Create Account</button>
+            </form>
+        </div>
+    </div>
+<script src="script/2kidparentsignup.js"></script>
+ 
+</body>
+</html>

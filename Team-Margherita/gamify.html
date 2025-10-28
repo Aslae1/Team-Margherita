@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopila: Money Management Adventure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style/nav.css">
+<link rel="stylesheet" href="style/gamify.css">
+</head>
+<body>
+
+
+  <header>
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go Back</a></li>
+             
+            </ul>
+        </nav>
+    </header>
+
+    <div class="game-container">
+        <!-- Introduction Screen -->
+        <div class="header">
+            <h1 class="main-title">Kopila</h1>
+            <p class="kopila-subtitle">Money Management Adventure</p>
+            <p class="subtitle">Learn to make smart money decisions as you navigate real-life scenarios!</p>
+        </div>
+        
+        <div class="intro-container">
+            <div class="character-container">
+                <div class="character-avatar">👦</div>
+                <h3>Welcome to Kopila!</h3>
+                <p class="character-info">You are a teenager learning to manage money wisely. Your choices will help your Kopila garden grow!</p>
+                <p class="character-info">As you make smart decisions, you'll earn beautiful Kopila flowers that represent your financial wisdom.</p>
+            </div>
+            
+            <button class="play-again-btn" id="start-btn">Start Your Adventure</button>
+        </div>
+        
+        <!-- Game Play Screen -->
+        <div class="game-play" id="game-play">
+            <div class="game-header">
+                <div class="money-display">
+                    <span>💰</span>
+                    <div>
+                        <div class="money-label">Money Available</div>
+                        <div class="money-remaining" id="money-remaining">Rs. 0</div>
+                    </div>
+                </div>
+                
+                <div class="kopila-display">
+                    <span>🌸</span>
+                    <div>
+                        <div class="kopila-label">Kopila Flowers</div>
+                        <div class="kopila-count" id="kopila-count">0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+            </div>
+            
+            <div class="scenario-container" id="scenario-container">
+                <!-- Scenario content will be loaded here -->
+            </div>
+            
+            <div class="garden-container" id="garden-container">
+                <div class="kopila-plant" id="kopila-plant">🌱</div>
+                <div class="soil"></div>
+            </div>
+            
+            <div class="options-grid" id="options-container">
+                <!-- Options will be loaded here -->
+            </div>
+        </div>
+        
+        <!-- Results Screen -->
+        <div class="results-screen" id="results-screen">
+            <h2 class="results-title">Congratulations!</h2>
+            
+            <div class="final-kopila">
+                <div class="garden-container" id="final-garden">
+                    <!-- Final garden will be displayed here -->
+                </div>
+                <div class="final-message" id="final-message"></div>
+            </div>
+            
+            <div class="summary-box">
+                <h3 class="summary-title"><i class="fas fa-chart-pie"></i> Your Money Journey Summary</h3>
+                
+                <div class="summary-item">
+                    <span>Money Received:</span>
+                    <span class="left">Rs. 7,000</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Money Spent:</span>
+                    <span class="spent" id="total-spent">Rs. 0</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Money Saved:</span>
+                    <span class="left" id="money-left">Rs. 0</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>Kopila Flowers Earned:</span>
+                    <span class="left" id="final-kopila">0</span>
+                </div>
+            </div>
+            
+            <button class="play-again-btn" onclick="resetGame()">🌸 Play Again 🌸</button>
+        </div>
+    </div>
+<script src="script/gamify.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Budget Buddy 💰</title>
+  <link rel="stylesheet" href="style/nav2.css">
+  <link rel="stylesheet" href="style/budget.css">
+</head>
+<body>
+<div class="header2">
+    <a href="landingpage.html" class="logo">Kopila</a>
+    <nav>
+        <ul>
+            <li><a href="3homepage.html">Go back</a></li>
+        </ul>
+    </nav>
+</div>
+
+<div class="container">
+    <div class="header1">
+        <h1>💰 My Budget Buddy 💰</h1>
+        <p>Learn to manage your money like a pro!</p>
+    </div>
+
+    <div class="content">
+        <!-- Income Section -->
+        <div class="section">
+            <h2><span class="emoji">💵</span>My Money Coming In</h2>
+            <div class="input-group">
+                <label>Pocket Money (Monthly):</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="pocketMoney" placeholder="500" oninput="calculateBudget()">
+            </div>
+            <div class="input-group">
+                <label>Birthday/Festival Money:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="giftMoney" placeholder="200" oninput="calculateBudget()">
+            </div>
+            <div class="input-group">
+                <label>Chores/Help Money:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="choresMoney" placeholder="100" oninput="calculateBudget()">
+            </div>
+        </div>
+
+        <!-- Expenses Section -->
+        <div class="section">
+            <h2><span class="emoji">🛒</span>My Money Going Out</h2>
+            <div class="input-group">
+                <label>Snacks & Treats:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="snacks" placeholder="150" oninput="calculateBudget()">
+            </div>
+            <div class="input-group">
+                <label>Toys & Games:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="toys" placeholder="200" oninput="calculateBudget()">
+            </div>
+            <div class="input-group">
+                <label>Books & Stationery:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="books" placeholder="100" oninput="calculateBudget()">
+            </div>
+            <div class="input-group">
+                <label>Movies & Fun:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="entertainment" placeholder="100" oninput="calculateBudget()">
+            </div>
+        </div>
+
+        <!-- Parent Control Section -->
+        <div class="section parent-section">
+            <h2><span class="emoji">👨‍👩‍👧‍👦</span>Parent Learning Center</h2>
+            <button class="toggle-btn" onclick="toggleParentControls()">🔒 Show Parent Controls</button>
+            
+            <div id="parentControls" class="hidden">
+                <div class="parent-controls">
+                    <select id="behaviorAction">
+                        <option value="">--Select behavior to address--</option>
+                        <option value="wastingFood">Wasting food (-₹15 + lesson)</option>
+                        <option value="disrespect">Being disrespectful (-₹20 + lesson)</option>
+                        <option value="fighting">Fighting with siblings (-₹15 + lesson)</option>
+                        <option value="lying">Not telling the truth (-₹25 + lesson)</option>
+                        <option value="notSharing">Not sharing toys (-₹10 + lesson)</option>
+                        <option value="messyRoom">Not cleaning room (-₹10 + lesson)</option>
+                        <option value="homework">Not doing homework (-₹20 + lesson)</option>
+                    </select>
+                    <button class="deduct-btn" onclick="handleBehavior()">Address Behavior 📚</button>
+                </div>
+                
+                <div id="learningMessage" class="learning-message" style="display: none;">
+                    <!-- Learning message will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Savings Section -->
+        <div class="section">
+            <h2><span class="emoji">🐷</span>My Savings Goal</h2>
+            <div class="input-group">
+                <label>I want to save:</label>
+                <span class="rupee">₹</span>
+                <input type="number" id="savingsGoal" placeholder="200" oninput="calculateBudget()">
+            </div>
+            <div class="progress-bar" style="margin-top: 20px;">
+                <div class="progress-fill" id="savingsProgress" style="width: 0%;">0%</div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="section summary">
+            <h2><span class="emoji">📊</span>My Money Summary</h2>
+            <div class="summary-item">
+                <span>Total Money In:</span>
+                <span class="amount">₹<span id="totalIncome">0</span></span>
+            </div>
+            <div class="summary-item">
+                <span>Total Planned Expenses:</span>
+                <span class="amount">₹<span id="totalExpenses">0</span></span>
+            </div>
+            <div class="summary-item">
+                <span>Behavior Deductions:</span>
+                <span class="amount">₹<span id="behaviorDeductions">0</span></span>
+            </div>
+            <div class="summary-item">
+                <span>Money Available for Savings:</span>
+                <span class="amount">₹<span id="leftForSavings">0</span></span>
+            </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="section transaction-history">
+            <h2><span class="emoji">📝</span>My Money Journal</h2>
+            <div id="transactionList">
+                <div class="transaction-item">
+                    <span>Welcome to your Budget Buddy! 🎉</span>
+                    <span>Start tracking your money!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips Section -->
+        <div class="section tips">
+            <h2><span class="emoji">💡</span>Smart Money Tips</h2>
+            <div class="tip-item">
+                <strong>🎯 Tip 1:</strong> Try to save at least 20% of your money each month!
+            </div>
+            <div class="tip-item">
+                <strong>🛍️ Tip 2:</strong> Before buying something, ask "Do I really need this?"
+            </div>
+            <div class="tip-item">
+                <strong>📈 Tip 3:</strong> Keep track of your spending by writing it down!
+            </div>
+            <div class="tip-item">
+                <strong>🎁 Tip 4:</strong> Save money for special things you really want!
+            </div>
+            <div class="tip-item">
+                <strong>🌱 Tip 5:</strong> Making mistakes is how we learn! Every challenge makes you stronger!
+            </div>
+        </div>
+
+        <button class="reset-btn" onclick="resetBudget()">🔄 Start Fresh Month</button>
+    </div>
+</div>
+   <script src="script/budget.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal Investment Adventure</title>
+    <link rel="stylesheet" href="style/investment.css">
+    <link rel="stylesheet" href="style/nav.css">
+   
+</head>
+<body>
+
+  <header>
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go Back</a></li>
+             
+            </ul>
+        </nav>
+    </header>
+
+
+    <div class="container">
+        <div class="header">
+            <h1>🏔️ Nepal Investment Adventure 🏦</h1>
+            <p>Learn to invest like a pro in Nepal! 🇳🇵</p>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="balance">NPR 10,000</div>
+                <div class="stat-label">💰 Your Money</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalInvested">NPR 0</div>
+                <div class="stat-label">📈 Invested</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalReturns">NPR 0</div>
+                <div class="stat-label">🎯 Returns</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="level">Beginner</div>
+                <div class="stat-label">🏆 Level</div>
+            </div>
+        </div>
+
+        <div class="news-ticker">
+            <div class="ticker-content" id="newsTicker">
+                📰 Nepal Stock Exchange hits new high! • 🏦 New bank opens in Pokhara • 🚀 Tech startup receives funding • 💡 Renewable energy sector growing • 🌾 Agriculture investment opportunities available
+            </div>
+        </div>
+
+        <div class="investment-sections">
+            <div class="section">
+                <h2>🏦 Bank Investments</h2>
+                <div class="bank-options">
+                    <div class="investment-option" onclick="selectInvestment('bank', 'fixed-deposit')">
+                        <div><strong>Fixed Deposit</strong></div>
+                        <div class="investment-details">
+                            <span>8% per year • Safe & Secure</span>
+                            <span class="risk-indicator low-risk">Low Risk</span>
+                        </div>
+                    </div>
+                    <div class="investment-option" onclick="selectInvestment('bank', 'savings-account')">
+                        <div><strong>High Interest Savings</strong></div>
+                        <div class="investment-details">
+                            <span>5% per year • Very Safe</span>
+                            <span class="risk-indicator low-risk">Low Risk</span>
+                        </div>
+                    </div>
+                    <div class="investment-option" onclick="selectInvestment('bank', 'bonds')">
+                        <div><strong>Government Bonds</strong></div>
+                        <div class="investment-details">
+                            <span>6% per year • Government Backed</span>
+                            <span class="risk-indicator low-risk">Low Risk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🚀 Startup Investments</h2>
+                <div class="startup-options">
+                    <div class="investment-option" onclick="selectInvestment('startup', 'food-delivery')">
+                        <div><strong>Food Delivery App</strong></div>
+                        <div class="investment-details">
+                            <span>Could earn 20-50% • Growing fast!</span>
+                            <span class="risk-indicator high-risk">High Risk</span>
+                        </div>
+                    </div>
+                    <div class="investment-option" onclick="selectInvestment('startup', 'eco-tourism')">
+                        <div><strong>Eco-Tourism Company</strong></div>
+                        <div class="investment-details">
+                            <span>15-25% returns • Nepal specialty</span>
+                            <span class="risk-indicator medium-risk">Medium Risk</span>
+                        </div>
+                    </div>
+                    <div class="investment-option" onclick="selectInvestment('startup', 'solar-energy')">
+                        <div><strong>Solar Energy Startup</strong></div>
+                        <div class="investment-details">
+                            <span>10-30% returns • Clean energy</span>
+                            <span class="risk-indicator medium-risk">Medium Risk</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <h3>💸 Make Your Investment</h3>
+            <div class="input-group">
+                <input type="number" id="investAmount" placeholder="Enter amount (NPR)" min="100" max="10000">
+                <select id="investmentPeriod">
+                    <option value="1">1 Year</option>
+                    <option value="2">2 Years</option>
+                    <option value="3">3 Years</option>
+                    <option value="5">5 Years</option>
+                </select>
+                <button class="invest-btn" onclick="makeInvestment()">Invest Now! 🚀</button>
+            </div>
+            <div id="selectedInvestment" style="color: #667eea; font-weight: bold; margin-top: 10px;">
+                Select an investment option above first!
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <h2>🧠 Investment Quiz - Earn Bonus Money!</h2>
+            <div class="quiz-question" id="quizQuestion">
+                What is the safest type of investment?
+            </div>
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="answerQuiz(0)">Cryptocurrency</div>
+                <div class="quiz-option" onclick="answerQuiz(1)">Bank Fixed Deposit</div>
+                <div class="quiz-option" onclick="answerQuiz(2)">Stock Market</div>
+                <div class="quiz-option" onclick="answerQuiz(3)">Startup Investment</div>
+            </div>
+        </div>
+
+        <div class="portfolio">
+            <h2>📊 Your Investment Portfolio</h2>
+            <div id="portfolioList">
+                <p style="text-align: center; color: #666;">No investments yet. Start investing to see your portfolio!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="achievement-popup" id="achievementPopup">
+        <h2>🎉 Achievement Unlocked!</h2>
+        <p id="achievementText"></p>
+        <button onclick="closeAchievement()" style="margin-top: 15px; padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 10px; cursor: pointer;">Awesome!</button>
+    </div>
+
+  <script src="script/investment.js"></script>
+</body>
+</html>

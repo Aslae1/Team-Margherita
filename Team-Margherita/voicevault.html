@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice Vault 🎙️</title>
+  <link rel="stylesheet" href="style/voicevault.css">
+</head>
+<body>
+  <!-- Dreamy Background Elements -->
+  <div class="clouds">
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+  </div>
+  <div class="sun"></div>
+
+  <div class="container">
+    <h1>🔐 Voice Vault</h1>
+    <p class="subtitle">Capture your precious moments in sound ✨</p>
+
+    <div class="controls">
+      <input type="text" id="voiceTitle" placeholder="Give your voice note a meaningful name..." />
+      <div>
+        <button id="recordBtn"><span class="btn-icon">⏺️</span> Start Recording</button>
+        <button id="stopBtn" disabled><span class="btn-icon">⏹️</span> Stop</button>
+      </div>
+      <div class="recording-indicator" id="recordingIndicator">
+        <div class="pulse-dot"></div>
+        <span>Recording in progress...</span>
+      </div>
+    </div>
+
+    <div class="recordings">
+      <h2>🎧 Your Voice Memories</h2>
+      <div id="voiceList">
+        <div class="empty-state">
+          <img src="https://cdn-icons-png.flaticon.com/512/4110/4110467.png" alt="No recordings yet">
+          <p>No voice recordings yet. Start by clicking the record button!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+<script src="script/voicevault.js"></script>
+</body>
+</html>

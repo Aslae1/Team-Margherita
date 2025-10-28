@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopila - Growing Families Together</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="style/landingpage.css">
+</head>
+<body>
+    <header>
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="droplet-container" id="dropletContainer">
+            <div class="droplet"></div>
+            <div class="ripple"></div>
+        </div>
+        
+        <div class="clouds" id="clouds"></div>
+        
+        <div class="bubbles" id="bubbles"></div>
+        
+        <div class="name-container">
+            <h1 class="kopila-name">
+                <span class="letter-k">K</span>
+                <span class="letter-o">o</span>
+                <span class="letter-p">p</span>
+                <span class="letter-i">i</span>
+                <span class="letter-l">l</span>
+                <span class="letter-a">a</span>
+            </h1>
+        </div>
+        
+        <p style="font-size: 1.5rem; max-width: 800px; margin: 0 auto; opacity: 0; animation: letterAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 1.5s;">
+            Cultivating family bonds through empathy and financial wisdom
+        </p>
+    </section>
+    
+ 
+    
+    <section class="content-section" id="about">
+        <h2 class="section-title">About Kopila</h2>
+        <p class="section-content">
+            <span class="highlight">Kopila</span> is a family-focused platform that helps parents and children grow together. 
+            Our name, meaning "flower bud," reflects our mission to nurture the potential in every family relationship.
+        </p>
+        <p class="section-content">
+            In today's fast-paced world, we provide tools to strengthen bonds, teach empathy, and develop financial literacy - 
+            all through engaging, nature-inspired activities that families can enjoy together.
+        </p>
+        
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                <h3>Family Connection</h3>
+                <p>Strengthen bonds through shared activities and meaningful conversations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💖</div>
+                <h3>Empathy Building</h3>
+                <p>Teach children emotional intelligence through interactive stories and role-playing</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Financial Wisdom</h3>
+                <p>Make learning about money fun with our garden-themed saving and spending games</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="content-section" id="features">
+        <h2 class="section-title">How Kopila Helps Families</h2>
+        
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <h3>Smartwatch Pulse</h3>
+                <p>When stress is high, parents receive uplifting photos and voice notes from their kids</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📆</div>
+                <h3>Weekend Detox</h3>
+                <p>Offline bonding activities to reduce screen time and increase quality time</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h3>Teamwork Builder</h3>
+                <p>Kids manage their earnings with saving/spending goals and parent approval</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="content-section" id="mission">
+        <h2 class="section-title">Our Mission</h2>
+        <p class="section-content">
+            We believe strong families create strong communities. Kopila exists to:
+        </p>
+        <p class="section-content">
+            <span class="highlight">1.</span> Help parents and children communicate openly about feelings and values<br>
+            <span class="highlight">2.</span> Make financial education accessible and engaging for all ages<br>
+            <span class="highlight">3.</span> Provide tools that grow with your family through different life stages
+        </p>
+        <p class="section-content">
+            Just as a gardener tends their plants with care, we help families nurture their relationships.
+        </p>
+        <a href="2kidparentsignup.html">
+            <button class="cta-button">Start Growing Together</button>
+        </a>
+    </section>
+    
+    <section class="content-section" id="contact">
+        <h2 class="section-title">Join Our Family</h2>
+        <p class="section-content">
+            Ready to strengthen your family bonds while teaching valuable life skills?
+        </p>
+        <p class="section-content">
+            Be the first to know when we launch and receive <span class="highlight">exclusive early access</span>.
+        </p>
+        <form id="contactForm" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px; width: 100%;">
+            <input type="email" id="email" placeholder="Your email address" class="form-input" required>
+            <button type="submit" class="cta-button" style="padding: 15px 30px;">Notify Me</button>
+        </form>
+        <div id="successMessage" class="success-message">
+            Thank you! We'll be in touch soon.
+        </div>
+    </section>
+<script src="script/landingpage.js"></script>
+
+</body>
+</html>

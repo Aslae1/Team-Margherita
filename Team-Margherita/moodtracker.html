@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidMood - Child Emotion Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/moodtracker.css">
+    <link rel="stylesheet" href="style/nav2.css">
+   
+</head>
+<body>
+
+  <div class="header2">
+        <a href="2kidparentsignup.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go Back</a></li>
+             
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>KidMood Tracker</h1>
+            <p class="subtitle">Your feelings matter! Let's explore them together.</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="emotion-section">
+                <h2 class="section-title"><i class="fas fa-smile"></i> How Are You Feeling?</h2>
+                
+                <div class="camera-container">
+                    <h3>Face Emotion Check</h3>
+                    <div class="camera-placeholder">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <button class="detect-btn" id="detect-btn">
+                        <i class="fas fa-search"></i> Detect My Emotion
+                    </button>
+                </div>
+                
+                <div class="emotion-result" id="emotion-result" style="display: none;">
+                    <div class="result-emoji" id="result-emoji">😊</div>
+                    <div class="result-text" id="result-text">You seem happy today!</div>
+                </div>
+                
+                <div class="feelings-form">
+                    <h3>Tell Me More</h3>
+                    <div class="form-group">
+                        <label for="feeling"><i class="fas fa-heart"></i> How are you feeling right now?</label>
+                        <input type="text" id="feeling" placeholder="Happy, sad, excited, worried...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reason"><i class="fas fa-question-circle"></i> Why do you feel this way?</label>
+                        <textarea id="reason" rows="3" placeholder="What happened today that made you feel this way?"></textarea>
+                    </div>
+                    
+                    <button class="history-btn" id="save-btn">
+                        <i class="fas fa-save"></i> Save My Feelings
+                    </button>
+                </div>
+            </div>
+            
+            <div class="memory-section">
+                <h2 class="section-title"><i class="fas fa-memory"></i> Memory Vault</h2>
+                
+                <div class="memory-vault">
+                    <div class="memory-card">
+                        <div class="memory-title">
+                            <i class="fas fa-microphone-alt"></i> Mom's Special Message
+                        </div>
+                        <div class="memory-content">
+                            "Remember when we went to the beach and built that huge sandcastle? You were so proud of your creation! That was such a happy day."
+                        </div>
+                        <div class="audio-player">
+                            <div class="audio-controls">
+                                <div class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="memory-card">
+                        <div class="memory-title">
+                            <i class="fas fa-microphone-alt"></i> Dad's Encouragement
+                        </div>
+                        <div class="memory-content">
+                            "I know things might seem tough sometimes, but remember how brave you were at the dentist last week? You got through that and you can get through anything!"
+                        </div>
+                        <div class="audio-player">
+                            <div class="audio-controls">
+                                <div class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="memory-card">
+                        <div class="memory-title">
+                            <i class="fas fa-microphone-alt"></i> Grandma's Bedtime Story
+                        </div>
+                        <div class="memory-content">
+                            "Once upon a time, there was a little adventurer just like you who discovered a magical forest..."
+                        </div>
+                        <div class="audio-player">
+                            <div class="audio-controls">
+                                <div class="play-btn">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="suggestion">
+                    <div class="suggestion-title">
+                        <i class="fas fa-lightbulb"></i> Activity Suggestion
+                    </div>
+                    <div class="suggestion-content" id="suggestion-content">
+                        Based on your mood, let's look at some photos from our family vacation last summer! Remember how much fun we had at the water park?
+                    </div>
+                </div>
+                
+                <button class="history-btn">
+                    <i class="fas fa-history"></i> View My Mood History
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            Made with ❤️ for kids | KidMood Tracker v2.0
+        </footer>
+    </div>
+<script src="script/moodtracker.js"></script>
+</body>
+</html>

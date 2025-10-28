@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindness Pop-Up</title>
+ <link rel="stylesheet" href="style/prompt.css">
+</head>
+<body>
+    <!-- Main Pop-up -->
+    <div class="popup-overlay hidden" id="popup">
+        <div class="popup-box">
+            <h2>🌟 Spread Kindness Today! 🌟</h2>
+            <p id="welcomeMessage"><em>"Hello, Super Star! 🌈✨ You're amazing just the way you are!"</em></p>
+            
+            <div class="task">
+                <strong id="taskTitle">Your Kindness Mission:</strong><br>
+                <span id="taskDescription">Draw or write about ONE thing that makes you happy and share it with someone!</span> 😊
+            </div>
+            
+            <div class="countdown" id="countdown">Disappearing in 5 seconds...</div>
+            
+            <div class="buttons">
+                <button id="drawBtn">🎨 Start Drawing</button>
+                <button id="jokeBtn">😂 Tell a Joke</button>
+                <button id="skipBtn" class="secondary-btn">⏭ Skip for now</button>
+                <button id="removeBtn" class="secondary-btn">✕ Don't show again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawing Section -->
+    <div class="popup-overlay hidden" id="drawingPopup">
+        <div class="popup-box">
+            <h2>🎨 Draw Something Happy!</h2>
+            <p>Use your mouse to draw below, then show it to a friend or family member!</p>
+            
+            <canvas id="drawingCanvas" width="300" height="200"></canvas>
+            
+            <div class="buttons">
+                <button id="clearBtn">🧹 Clear</button>
+                <button id="doneBtn">✅ I'm Done!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Joke Section -->
+    <div class="popup-overlay hidden" id="jokePopup">
+        <div class="popup-box">
+            <h2>😂 Here's a Joke for You!</h2>
+            <p id="jokeText">Why did the banana go to the doctor? Because it wasn't peeling well! 🍌😆</p>
+            <p>Now tell this joke to someone and make them laugh!</p>
+            
+            <div class="buttons">
+                <button id="newJokeBtn">🔁 New Joke</button>
+                <button id="closeJokeBtn">🎉 Close</button>
+            </div>
+        </div>
+    </div>
+<script src="script/prompt.js"></script>
+</body>
+</html>

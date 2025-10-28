@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dream Diary</title><link rel="stylesheet" href="style/journal.css">
+  <link rel="stylesheet" href="style/nav.css">
+ 
+</head>
+<body>
+
+
+
+ <header>
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go back</a></li>
+             
+            </ul>
+        </nav>
+    </header>
+
+  <div class="diary-container">
+    <div class="toolbar">
+      <div>
+        <label>✍️ Handwriting:</label>
+        <select id="fontSelector">
+          <option value="'Indie Flower', cursive">Indie Flower</option>
+          <option value="'Patrick Hand', cursive">Patrick Hand</option>
+          <option value="'Reenie Beanie', cursive">Reenie Beanie</option>
+        </select>
+        <label>🎨 Color:</label>
+        <input type="color" id="colorPicker" value="#000000" />
+        <label>📷 Photo:</label>
+        <input type="file" id="imageInput" accept="image/*" />
+      </div>
+      <div id="dateDisplay"></div>
+    </div>
+
+    <div class="pages" id="pagesContainer">
+      <div class="page" id="page1">
+        <h2>My Diary - Page <span class="pageNum">1</span></h2>
+        <div class="content" contenteditable="true" id="text1" style="font-family: 'Indie Flower', cursive; color: #000000;"></div>
+        <div class="image-preview" id="imgPreview1"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button onclick="prevPage()">⟵ Prev</button>
+      <button onclick="nextPage()">Next ⟶</button>
+    </div>
+  </div>
+<script src="script/journal.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<div style="margin-top: 30px; text-align: center;">
+                    <button onclick="showAddChildForm()" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">Add New Child</button>
+                </div><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopila - Family Bonding</title>
+
+<link rel="stylesheet" href="style/dbsign.css">
+   
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+  
+    <div class="bubbles" id="bubbles"></div>
+    
+   
+    <div class="leaves" id="leaves"></div>
+    
+    <div class="overlay">
+        <div class="container">
+            <header>
+                <h1>Welcome to Kopila</h1>
+                <p>Growing families together through meaningful connections 🌱</p>
+            </header>
+
+            <div class="role-selection">
+                <div class="role-option">
+                    <h2>👶 I'm a Child</h2>
+                    <p>Join your family and connect with your parents</p>
+                    <div class="buttons">
+                        <button onclick="openModal('login', 'kid')">Login</button>
+                        <button onclick="openModal('signup', 'kid')">Sign Up</button>
+                    </div>
+                </div>
+
+                <div class="role-option">
+                    <h2>👨‍👩‍👧‍👦 I'm a Parent</h2>
+                    <p>Create your family space and connect with your children</p>
+                    <div class="buttons">
+                        <button onclick="openModal('login', 'parent')">Login</button>
+                        <button onclick="openModal('signup', 'parent')">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wave Container -->
+    <div class="wave-container">
+        <div class="wave"></div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('login-modal')">&times;</span>
+            <h2 id="login-title">Login</h2>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <input type="hidden" id="login-role">
+                <div class="form-group">
+                    <label for="login-email">📧 Email:</label>
+                    <input type="email" id="login-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">🔒 Password:</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                </div>
+                <a href="3homepage.html">
+                <button type="submit">Login to Kopila</button>
+                </a>
+            </form>
+        </div>
+    </div>
+
+ 
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signup-modal')">&times;</span>
+            <h2 id="signup-title">Sign Up</h2>
+            <form id="signup-form" onsubmit="handleSignup(event)">
+                <input type="hidden" id="signup-role">
+                <div class="form-group">
+                    <label for="signup-name">👤 Full Name:</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">📧 Email:</label>
+                    <input type="email" id="signup-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">🔒 Password:</label>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                </div>
+                
+              
+                <div class="form-group" id="parent-code-group" style="display: none;">
+                    <label for="signup-parent-code">🏠 Family Code:</label>
+                    <input type="text" id="signup-parent-code" placeholder="Enter your family code">
+                </div>
+                
+             
+                <div id="kids-section" style="display: none;">
+                    <div class="kids-section">
+                        <label>👶 Add Your Children:</label>
+                        <div class="form-group">
+                            <label for="num-kids">Number of Children:</label>
+                            <input type="number" id="num-kids" min="0" max="10" value="0" onchange="updateKidsInputs()">
+                        </div>
+                        <div id="kids-inputs-container"></div>
+                    </div>
+                </div>
+                
+                <div id="family-code-display" class="family-code" style="display: none;">
+                    <p>🎉 Your Family Code:</p>
+                    <span id="generated-family-code"></span>
+                    <p>Share this code with your family members to join!</p>
+                </div>
+         
+                <button type="submit">Create Account</button>
+                
+            </form>
+        </div>
+    </div>
+
+    <!-- Family Dashboard Modal -->
+    <div id="family-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('family-modal')">&times;</span>
+            <h2 id="family-title">👨‍👩‍👧‍👦 Family Dashboard</h2>
+            <div class="dashboard-content">
+                <div class="family-code">
+                    <p>🏠 Your Family Code:</p>
+                    <span id="display-family-code"></span>
+                </div>
+                
+                <div class="family-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="total-children">0</span>
+                        <span>Total Children</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="active-members">0</span>
+                        <span>Active Members</span>
+                    </div>
+                </div>
+                
+                <div id="children-section" style="margin-top: 30px;">
+                    <h3 style="color: #4B8673; margin-bottom: 15px;">👶 Your Children:</h3>
+                    <div class="children-grid" id="children-grid"></div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <button onclick="showAddChildForm()" style="background: #28a745;">Add New Child</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+<script src="script/dbsign.js"></script>
+</body>
+</html>

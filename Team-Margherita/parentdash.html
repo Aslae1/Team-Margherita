@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard - Financial Education Tracker</title>
+   <link rel="stylesheet" href="style/parentdash.css">
+   <link rel="stylesheet" href="style/nav2.css">
+</head>
+<body>
+
+
+<div class="header2">
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="2kidparentsignup.html">Go Back</a></li>
+             
+            </ul>
+        </nav>
+    </div>
+
+
+    <div class="dashboard-container">
+        <div class="header">
+            <div>
+                <h1>📊 Parent Dashboard</h1>
+                <p style="color: #666; margin-top: 5px;">Monitor your child's financial education journey</p>
+            </div>
+            <div class="child-selector">
+                <label for="childSelect" style="font-weight: 600;">Child:</label>
+                <select id="childSelect" onchange="switchChild()">
+                    <option value="aarav">Ram (Age 10)</option>
+                   
+                </select>
+            </div>
+        </div>
+
+        <div class="date-filter">
+            <label style="font-weight: 600; color: white;">Time Period:</label>
+            <select id="periodSelect" onchange="updateData()">
+                <option value="week">This Week</option>
+                <option value="month" selected>This Month</option>
+                <option value="quarter">This Quarter</option>
+                <option value="year">This Year</option>
+            </select>
+            <input type="date" id="customDate" onchange="updateData()">
+        </div>
+
+        <!-- Mood Check Section -->
+        <div class="mood-section">
+            <div class="section-header">
+                <div class="section-title">
+                    😊 Mood Check
+                </div>
+                <a href="moodtracker.html">
+                <button class="view-all-btn" onclick="openModal('moodModal')">View Details</button>
+                </a> 
+            </div>
+            
+            <div class="mood-tracker" id="weeklyMoodTracker">
+                <!-- Mood days will be populated by JavaScript -->
+            </div>
+            
+            <div class="mood-average">
+                Current Mood Average: <span class="mood-average-value" id="moodAverage">Happy</span>
+                <div class="mood-legend">
+                    <div class="mood-legend-item">
+                        <div class="mood-legend-color" style="background: #4CAF50;"></div>
+                        <span>Very Happy</span>
+                    </div>
+                    <div class="mood-legend-item">
+                        <div class="mood-legend-color" style="background: #8BC34A;"></div>
+                        <span>Happy</span>
+                    </div>
+                    <div class="mood-legend-item">
+                        <div class="mood-legend-color" style="background: #FFC107;"></div>
+                        <span>Neutral</span>
+                    </div>
+                    <div class="mood-legend-item">
+                        <div class="mood-legend-color" style="background: #FF9800;"></div>
+                        <span>Sad</span>
+                    </div>
+                    <div class="mood-legend-item">
+                        <div class="mood-legend-color" style="background: #F44336;"></div>
+                        <span>Very Sad</span>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="mood-details">
+                <div class="mood-detail-item">
+                    <span class="mood-detail-label">Best Mood Day:</span>
+                    <span class="mood-detail-value" id="bestMoodDay">Monday (Very Happy)</span>
+                </div>
+
+                <div class="mood-detail-item">
+                    <span class="mood-detail-label">Worst Mood Day:</span>
+                    <span class="mood-detail-value" id="worstMoodDay">Wednesday (Neutral)</span>
+                </div>
+                <div class="mood-detail-item">
+                    <span class="mood-detail-label">Mood Correlation:</span>
+                    <span class="mood-detail-value" id="moodCorrelation">Positive with Savings Activity</span>
+                </div>
+            </div>
+            
+            <div class="mood-trend">
+                <div class="trend-line">
+                    <div class="trend-line-active" style="width: 70%;"></div>
+                </div>
+                <!-- Trend points will be added by JavaScript -->
+            </div>
+        </div>
+
+        <div class="stats-overview">
+            <a href="journal.html">
+            <div class="stat-card">
+                <div class="stat-icon">📖</div>
+                <div class="stat-value" id="journalEntries">1</div>
+                <div class="stat-label">Journal Entries</div>
+            </div>
+            </a>
+
+            <a href="goals.html">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="goalsCompleted">2/5</div>
+                <div class="stat-label">Goals Achieved</div>
+            </div>
+            </a>
+
+            <a href="budget.html">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value" id="totalSavings">NPR 2000</div>
+                <div class="stat-label">Total Savings</div>
+            </div>
+            </a>
+            <a href="investment.html">
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-value" id="investmentGrowth">+5%</div>
+                <div class="stat-label">Investment Growth</div>
+            </div>
+            </a>
+
+            <a href="wishbox.html">
+            <div class="stat-card">
+                <div class="stat-icon">🎁</div>
+                <div class="stat-value" id="wishboxItems">7</div>
+                <div class="stat-label">Wishbox Dreams</div>
+            </div>
+            </a>
+        </div>
+
+        <div class="main-content">
+            <div class="activity-sections">
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            📖 Journal & Legacy Letters
+                        </div>
+                        <button class="view-all-btn" onclick="openModal('journalModal')">View All</button>
+                    </div>
+                    <div id="journalPreview">
+                        <div class="journal-entry legacy-letter">
+                            <div class="entry-date">Today, 2:30 PM</div>
+                            <div class="entry-content"><strong>Legacy Letter:</strong> "Dear Future Me, today I learned that saving money is like planting seeds..."</div>
+                            <div class="entry-tags">
+                                <span class="tag">Legacy Letter</span>
+                                <span class="tag">Wisdom</span>
+                            </div>
+                        </div>
+                        <div class="journal-entry">
+                            <div class="entry-date">Yesterday, 4:15 PM</div>
+                            <div class="entry-content">"I helped Mom count change today and learned about different coin values!"</div>
+                            <div class="entry-tags">
+                                <span class="tag">Learning</span>
+                                <span class="tag">Practical</span>
+                            </div>
+                        </div>
+                        <div class="journal-entry empathy-entry">
+                            <div class="entry-date">2 days ago, 6:00 PM</div>
+                            <div class="entry-content"><strong>Empathy Mirror:</strong> "I realized that not everyone can buy what they want, so I should be grateful for what I have."</div>
+                            <div class="entry-tags">
+                                <span class="tag">Empathy Mirror</span>
+                                <span class="tag">Gratitude</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            💰 Budgeting & Smart Spending
+                        </div>
+                        <button class="view-all-btn" onclick="openModal('budgetModal')">View Details</button>
+                    </div>
+                    <div id="budgetPreview">
+                        <div class="budget-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span><strong>Monthly Allowance Budget</strong></span>
+                                <span style="color: #4ECDC4; font-weight: bold;">NPR 1,200</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                            <div style="font-size: 0.9em; color: #666;">Spent: NPR 780 • Remaining: NPR 420</div>
+                        </div>
+                        <div class="budget-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span><strong>Smart Purchase: School Supplies</strong></span>
+                                <span style="color: #667eea; font-weight: bold;">Saved NPR 150</span>
+                            </div>
+                            <div style="font-size: 0.9em; color: #666;">Compared prices and chose the best deal!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            🎯 Goals Progress
+                        </div>
+                        <button class="view-all-btn" onclick="openModal('goalsModal')">View All Goals</button>
+                    </div>
+                    <div id="goalsPreview">
+                        <div class="goal-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span><strong>Save for New Bicycle</strong></span>
+                                <span style="color: #4ECDC4; font-weight: bold;">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                            <div style="font-size: 0.9em; color: #666;">NPR 4,250 / NPR 5,000 • Target: Next Month</div>
+                        </div>
+                        <div class="goal-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span><strong>Emergency Fund</strong></span>
+                                <span style="color: #667eea; font-weight: bold;">45%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                            <div style="font-size: 0.9em; color: #666;">NPR 900 / NPR 2,000 • Long-term goal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="quick-insights">
+                    <h3 style="margin-bottom: 15px; color: #333;">📊 Quick Insights</h3>
+                    <div class="insight-item">
+                        <div class="insight-icon">📈</div>
+                        <div class="insight-text">
+                            <div class="insight-title">Great Progress!</div>
+                            <div class="insight-description">Aarav has been consistently journaling for 2 weeks</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon">💡</div>
+                        <div class="insight-text">
+                            <div class="insight-title">Smart Spender</div>
+                            <div class="insight-description">Comparing prices before purchasing items</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon">🎯</div>
+                        <div class="insight-text">
+                            <div class="insight-title">Goal Focused</div>
+                            <div class="insight-description">On track to achieve bicycle savings goal</div>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="insight-icon">😊</div>
+                        <div class="insight-text">
+                            <div class="insight-title">Positive Mood Trend</div>
+                            <div class="insight-description">Happier when making progress on goals</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements">
+                    <h3 style="margin-bottom: 15px; color: #333;">🏆 Recent Achievements</h3>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">🌟</div>
+                        <div>
+                            <div style="font-weight: bold;">First Legacy Letter</div>
+                            <div style="font-size: 0.9em;">Wrote their first letter to future self</div>
+                        </div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">💰</div>
+                        <div>
+                            <div style="font-weight: bold;">Smart Shopper</div>
+                            <div style="font-size: 0.9em;">Saved money by comparing prices</div>
+                        </div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">📖</div>
+                        <div>
+                            <div style="font-weight: bold;">Daily Journalist</div>
+                            <div style="font-size: 0.9em;">7 days of consecutive journaling</div>
+                        </div>
+                    </div>
+                    <div class="achievement-badge">
+                        <div class="badge-icon">😊</div>
+                        <div>
+                            <div style="font-weight: bold;">Happy Streak</div>
+                            <div style="font-size: 0.9em;">5 days of positive mood</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spending-chart">
+            <div class="section-header">
+                <div class="section-title">
+                    📊 Investment & Wishbox Overview
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h4 style="margin-bottom: 15px;">💼 Investment Portfolio</h4>
+                    <div class="investment-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Bank Fixed Deposit</strong></span>
+                            <span style="color: #4ECDC4; font-weight: bold;">+8%</span>
+                        </div>
+                        <div style="font-size: 0.9em; color: #666;">NPR 2,000 invested • Low Risk</div>
+                    </div>
+                    <div class="investment-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Eco-Tourism Startup</strong></span>
+                            <span style="color: #667eea; font-weight: bold;">+15%</span>
+                        </div>
+                        <div style="font-size: 0.9em; color: #666;">NPR 1,500 invested • Medium Risk</div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 15px;">🎁 Wishbox Dreams</h4>
+                    <div class="wishbox-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Gaming Console</strong></span>
+                            <span style="color: #FF6B6B; font-weight: bold;">NPR 35,000</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%;"></div>
+                        </div>
+                        <div style="font-size: 0.9em; color: #666;">Saved: NPR 7,000 • Big Dream!</div>
+                    </div>
+                    <div class="wishbox-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Art Supplies Kit</strong></span>
+                            <span style="color: #4ECDC4; font-weight: bold;">NPR 2,500</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                        <div style="font-size: 0.9em; color: #666;">Saved: NPR 2,000 • Almost there!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="journalModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('journalModal')">&times;</span>
+            <h2>📖 Complete Journal & Legacy Letters</h2>
+            <p style="margin-bottom: 20px; color: #666;">View all journal entries and legacy letters from Ram</p>
+            
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #FFD700; margin-bottom: 10px;">💌 Legacy Letters</h3>
+                <div class="journal-entry legacy-letter">
+                    <div class="entry-date">Today, 2:30 PM</div>
+                    <div class="entry-content">"Dear Future Me, today I learned that saving money is like planting seeds. Every rupee I save today will grow into something bigger tomorrow. I want you to remember that patience and smart choices made us successful."</div>
+                </div>
+                <div class="journal-entry legacy-letter">
+                    <div class="entry-date">1 week ago</div>
+                    <div class="entry-content">"Dear 10-year-old Ram, I hope you still remember the first time you invested in that eco-tourism company. Even if it was just NPR 1,500, it taught me that taking calculated risks can lead to rewards."</div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color: #FF6B6B; margin-bottom: 10px;">🪞 Empathy Mirror Entries</h3>
+                <div class="journal-entry empathy-entry">
+                    <div class="entry-date">2 days ago</div>
+                    <div class="entry-content">"Today I saw a classmate who couldn't afford lunch. It made me realize how lucky I am to have my allowance. I shared my snacks with them and it felt good. Money isn't just about buying things for yourself."</div>
+                </div>
+                <div class="journal-entry empathy-entry">
+                    <div class="entry-date">1 week ago</div>
+                    <div class="entry-content">"Watched a documentary about child labor. Some kids my age work instead of going to school. I feel grateful for my education and want to use my knowledge to help others someday."</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="budgetModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('budgetModal')">&times;</span>
+            <h2>💰 Budgeting & Smart Spending Details</h2>
+            <p style="margin-bottom: 20px; color: #666;">Detailed view of Ram's budgeting activities and smart spending habits</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3 style="margin-bottom: 15px;">📊 Monthly Budget Breakdown</h3>
+                    <div class="budget-item">
+                        <div><strong>Savings</strong> - NPR 480 (40%)</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 40%;"></div></div>
+                    </div>
+                    <div class="budget-item">
+                        <div><strong>Snacks & Fun</strong> - NPR 360 (30%)</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 30%;"></div></div>
+                    </div>
+                    <div class="budget-item">
+                        <div><strong>School Supplies</strong> - NPR 240 (20%)</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 20%;"></div></div>
+                    </div>
+                    <div class="budget-item">
+                        <div><strong>Charity</strong> - NPR 120 (10%)</div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 15px;">🛒 Smart Spending Examples</h3>
+                    <div class="budget-item">
+                        <div><strong>Notebook Purchase</strong></div>
+                        <div style="color: #4ECDC4;">Saved NPR 50 by buying in bulk</div>
+                        <div style="font-size: 0.9em; color: #666;">Compared 3 stores before purchasing</div>
+                    </div>
+                    <div class="budget-item">
+                        <div><strong>Birthday Gift</strong></div>
+                        <div style="color: #4ECDC4;">Handmade gift instead of buying</div>
+                        <div style="font-size: 0.9em; color: #666;">Saved NPR 200 and made it personal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="goalsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('goalsModal')">&times;</span>
+            <h2>🎯 Complete Goals Overview</h2>
+            <p style="margin-bottom: 20px; color: #666;">All of Ram's financial goals and their progress</p>
+            
+            <div class="goal-item">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span><strong>Save for New Bicycle</strong></span>
+                    <span style="color: #4ECDC4; font-weight: bold;">85% Complete</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+                <div style="margin: 10px 0; font-size: 0.9em; color: #666;">
+                    <div>💰 Saved: NPR 4,250 / NPR 5,000</div>
+                    <div>📅 Target Date: Next Month</div>
+                    <div>📈 Weekly Progress: NPR 300/week</div>
+                </div>
+            </div>
+
+            <div class="goal-item">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span><strong>Emergency Fund</strong></span>
+                    <span style="color: #667eea; font-weight: bold;">45% Complete</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 45%;"></div></div>
+                <div style="margin: 10px 0; font-size: 0.9em; color: #666;">
+                    <div>💰 Saved: NPR 900 / NPR 2,000</div>
+                    <div>📅 Target Date: End of Year</div>
+                    <div>📈 Monthly Progress: NPR 200/month</div>
+                </div>
+            </div>
+
+            <div class="goal-item">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span><strong>Help Family Trip Fund</strong></span>
+                    <span style="color: #FFD700; font-weight: bold;">30% Complete</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 30%;"></div></div>
+                <div style="margin: 10px 0; font-size: 0.9em; color: #666;">
+                    <div>💰 Saved: NPR 1,500 / NPR 5,000</div>
+                    <div>📅 Target Date: Summer Vacation</div>
+                    <div>📈 Monthly Contribution: NPR 250/month</div>
+                </div>
+            </div>
+
+            <div class="goal-item" style="background: linear-gradient(45deg, #4ECDC420, #4ECDC410); border-left-color: #4ECDC4;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <span><strong>School Supplies for Next Year ✅</strong></span>
+                    <span style="color: #4ECDC4; font-weight: bold;">Completed!</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                <div style="margin: 10px 0; font-size: 0.9em; color: #666;">
+                    <div>🎉 Completed 2 weeks early!</div>
+                    <div>💰 Final Amount: NPR 3,000</div>
+                    <div>🏆 Achievement: First Goal Completed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood Modal -->
+    <div id="moodModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('moodModal')">&times;</span>
+            <h2>😊 Mood Tracking Details</h2>
+            <p style="margin-bottom: 20px; color: #666;">Detailed view of your child's emotional well-being</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3 style="margin-bottom: 15px;">📅 Monthly Mood Overview</h3>
+                    <div style="height: 300px; background: #f8f9ff; border-radius: 10px; padding: 15px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <div style="font-size: 2em; margin-bottom: 10px;">😊</div>
+                        <div style="font-weight: bold; margin-bottom: 5px;">Positive Trend</div>
+                        <div style="color: #666; text-align: center;">Mood has improved by 15% compared to last month</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 15px;">📊 Mood Correlations</h3>
+                    <div style="background: #f8f9ff; border-radius: 10px; padding: 15px;">
+                        <div style="margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Goal Progress</span>
+                                <span style="font-weight: bold; color: #4CAF50;">+82% Correlation</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 82%; background: #4CAF50;"></div></div>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Journaling</span>
+                                <span style="font-weight: bold; color: #2196F3;">+67% Correlation</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 67%; background: #2196F3;"></div></div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                <span>Allowance Days</span>
+                                <span style="font-weight: bold; color: #FF9800;">+45% Correlation</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress-fill" style="width: 45%; background: #FF9800;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px; margin-bottom: 15px;">🗓️ Daily Mood Log</h3>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #667eea; color: white;">
+                            <th style="padding: 10px; text-align: left;">Date</th>
+                            <th style="padding: 10px; text-align: left;">Mood</th>
+                            <th style="padding: 10px; text-align: left;">Activity</th>
+                            <th style="padding: 10px; text-align: left;">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px;">Today</td>
+                            <td style="padding: 10px;">😊 Happy</td>
+                            <td style="padding: 10px;">Received allowance, saved 40%</td>
+                            <td style="padding: 10px;">Excited about goal progress</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px;">Yesterday</td>
+                            <td style="padding: 10px;">😐 Neutral</td>
+                            <td style="padding: 10px;">Compared prices for school supplies</td>
+                            <td style="padding: 10px;">Felt tired after school</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px;">2 days ago</td>
+                            <td style="padding: 10px;">😊 Happy</td>
+                            <td style="padding: 10px;">Wrote legacy letter</td>
+                            <td style="padding: 10px;">Proud of savings progress</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px;">3 days ago</td>
+                            <td style="padding: 10px;">😃 Very Happy</td>
+                            <td style="padding: 10px;">Investment grew by 2%</td>
+                            <td style="padding: 10px;">Excited about first returns</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;">4 days ago</td>
+                            <td style="padding: 10px;">🙂 Slightly Happy</td>
+                            <td style="padding: 10px;">Helped with household budget</td>
+                            <td style="padding: 10px;">Learned about monthly expenses</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+  <script src="script/parentdash.js"></script>
+</body>
+</html>

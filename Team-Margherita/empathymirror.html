@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empathy Mirror: Moral Values Adventure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style/nav.css">
+    <link rel="stylesheet" href="style/empathymirror.css">
+  
+</head>
+<body>
+
+  <header>
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go back</a></li>
+             
+            </ul>
+        </nav>
+    </header>
+
+    <div class="game-container">
+        <!-- Introduction Screen -->
+        <div class="header">
+            <h1 class="main-title">Empathy Mirror</h1>
+            <p class="subtitle">A Moral Values Adventure for Kids</p>
+        </div>
+        
+        <div id="intro-section" class="section active">
+            <div class="story-container">
+                <h2 class="story-title"><i class="fas fa-seedling"></i> Welcome to Empathy Mirror!</h2>
+                <div class="story-content">
+                    <p>In a world where kindness grows like flowers, your choices create beautiful gardens of empathy.</p>
+                    <p>Meet different characters, face meaningful choices, and watch your Kopila garden bloom with every kind decision you make.</p>
+                    <p>Each story teaches important values like kindness, honesty, sharing, and courage.</p>
+                </div>
+                
+                <div class="moral-box">
+                    <h3 class="moral-title"><i class="fas fa-heart"></i> The Mirror of Empathy</h3>
+                    <p class="moral-text">"When you look into the empathy mirror, you don't just see yourself - you see how your actions affect others. Choose wisely, and your garden will flourish!"</p>
+                </div>
+            </div>
+            
+            <button id="start-btn" class="nav-btn">
+                <i class="fas fa-play"></i> Begin Your Adventure
+            </button>
+        </div>
+        
+        <!-- Character Selection -->
+        <div id="character-section" class="section">
+            <h2 class="story-title"><i class="fas fa-user-friends"></i> Choose Your Character</h2>
+            <p class="subtitle">Select a character to begin your empathy journey</p>
+            
+            <div class="characters-grid">
+                <div class="character-card" data-character="leo">
+                    <div class="character-avatar">👦</div>
+                    <h3 class="character-name">Leo the Lionheart</h3>
+                    <p class="character-description">A brave boy learning that true courage means standing up for others</p>
+                    <button class="select-btn">Choose Leo</button>
+                </div>
+                
+                <div class="character-card" data-character="maya">
+                    <div class="character-avatar">👧</div>
+                    <h3 class="character-name">Maya the Mindful</h3>
+                    <p class="character-description">A thoughtful girl discovering how small acts of kindness create big changes</p>
+                    <button class="select-btn">Choose Maya</button>
+                </div>
+                
+                <div class="character-card" data-character="sam">
+                    <div class="character-avatar">🧒</div>
+                    <h3 class="character-name">Sam the Sharer</h3>
+                    <p class="character-description">A generous child showing that sharing brings more happiness than keeping</p>
+                    <button class="select-btn">Choose Sam</button>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button id="back-to-intro" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+            </div>
+        </div>
+        
+        <!-- Story Section -->
+        <div id="story-section" class="section">
+            <div class="story-container">
+                <h2 class="story-title" id="story-title">The New Student</h2>
+                <div class="story-content" id="story-content">
+                    <!-- Story content will be loaded here -->
+                </div>
+                
+                <div class="moral-box">
+                    <h3 class="moral-title"><i class="fas fa-lightbulb"></i> Moral Challenge</h3>
+                    <p class="moral-text" id="moral-challenge">How will you show kindness to someone who's feeling left out?</p>
+                </div>
+            </div>
+            
+            <div class="garden-container">
+                <div class="kopila-plant" id="kopila-plant">🌱</div>
+                <div class="soil"></div>
+            </div>
+            
+            <div class="options-grid" id="options-container">
+                <!-- Options will be loaded here -->
+            </div>
+            
+            <div class="nav-buttons">
+                <button id="back-to-characters" class="nav-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Characters
+                </button>
+                <button id="next-story" class="nav-btn" disabled>
+                    Continue <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Results Screen -->
+        <div id="results-section" class="section">
+            <div class="story-container">
+                <h2 class="story-title"><i class="fas fa-award"></i> Your Empathy Garden</h2>
+                <div class="story-content">
+                    <p>Congratulations! You've completed your empathy journey.</p>
+                    <p>Each kind choice you made helped your Kopila garden grow. Remember these lessons:</p>
+                </div>
+                
+                <div class="moral-box">
+                    <h3 class="moral-title"><i class="fas fa-star"></i> Moral Values You Practiced</h3>
+                    <p class="moral-text" id="moral-summary"></p>
+                </div>
+            </div>
+            
+            <div class="garden-container" id="final-garden">
+                <!-- Final garden will be displayed here -->
+            </div>
+            
+            <div class="nav-buttons">
+                <button id="restart-btn" class="nav-btn">
+                    <i class="fas fa-redo"></i> Play Again
+                </button>
+            </div>
+        </div>
+    </div>
+<script src="script/empathymirror.js"></script>
+</body>
+</html>

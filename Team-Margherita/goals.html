@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 My Saving Adventure</title>
+    <link rel="stylesheet" href="style/nav2.css">
+  <link rel="stylesheet" href="style/goals.css">
+  <link rel="stylesheet" href="style/prompt.css">
+
+</head>
+<body>
+
+<div class="header2">
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go back</a></li>
+             
+            </ul>
+        </nav>
+  </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎯 My Saving Adventure</h1>
+            <p>Save money and reach your dreams!</p>
+        </div>
+
+        <div class="content">
+            <!-- Goal Setup -->
+            <div class="goal-setup">
+                <h2>🎁 Set Your Dream Goal</h2>
+                <div class="setup-row">
+                    <div class="setup-item">
+                        <label>What do you want to buy?</label>
+                        <select id="goalItem" onchange="updateGoal()">
+                            <option value="">Choose your dream item</option>
+                            <option value="LEGO Set">🧱 LEGO Set - ₹2000</option>
+                            <option value="Video Game">🎮 Video Game - ₹1500</option>
+                            <option value="Bicycle">🚲 Bicycle - ₹5000</option>
+                            <option value="Remote Car">🚗 Remote Control Car - ₹1200</option>
+                            <option value="Art Supplies">🎨 Art Supplies - ₹800</option>
+                            <option value="Books Set">📚 Book Collection - ₹1000</option>
+                            <option value="Sports Equipment">⚽ Sports Equipment - ₹1800</option>
+                            <option value="Custom">💡 Custom Amount</option>
+                        </select>
+                    </div>
+                    <div class="setup-item" id="customAmount" style="display: none;">
+                        <label>Custom Amount (₹)</label>
+                        <input type="number" id="customGoal" placeholder="Enter amount" oninput="updateGoal()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Map -->
+            <div class="journey-map" id="journeyMap" style="display: none;">
+                <div class="journey-header">
+                    <h2>🗺️ Your Saving Journey</h2>
+                    <p>From ₹<span id="currentAmount">0</span> to ₹<span id="goalAmount">0</span></p>
+                </div>
+                
+                <div class="progress-path">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;">
+                        <div class="progress-car" id="progressCar">🚗</div>
+                    </div>
+                </div>
+
+                <div class="milestones" id="milestones">
+                    <div class="milestone" data-percent="0">
+                        <div class="milestone-icon">🏠</div>
+                        <div class="milestone-text">Start</div>
+                    </div>
+                    <div class="milestone" data-percent="25">
+                        <div class="milestone-icon">🌟</div>
+                        <div class="milestone-text">25%</div>
+                    </div>
+                    <div class="milestone" data-percent="50">
+                        <div class="milestone-icon">🎉</div>
+                        <div class="milestone-text">Halfway!</div>
+                    </div>
+                    <div class="milestone" data-percent="75">
+                        <div class="milestone-icon">🔥</div>
+                        <div class="milestone-text">Almost!</div>
+                    </div>
+                    <div class="milestone" data-percent="100">
+                        <div class="milestone-icon">🏆</div>
+                        <div class="milestone-text">Goal!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats" id="stats" style="display: none;">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value">₹<span id="savedAmount">0</span></div>
+                    <div class="stat-label">Money Saved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value">₹<span id="remainingAmount">0</span></div>
+                    <div class="stat-label">Money Needed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value"><span id="progressPercent">0</span>%</div>
+                    <div class="stat-label">Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value"><span id="milestonesAchieved">0</span>/5</div>
+                    <div class="stat-label">Milestones</div>
+                </div>
+            </div>
+
+            <!-- Add Money -->
+            <div class="add-money" id="addMoney" style="display: none;">
+                <h3>💵 Add Money to Your Goal</h3>
+                <div class="money-input">
+                    <input type="number" id="moneyToAdd" placeholder="How much did you save today? ₹">
+                    <button class="add-btn" onclick="addMoney()">Add Money! 🎉</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="confetti">🎊</div>
+            <h3 id="celebrationText">Milestone Reached!</h3>
+            <p id="celebrationMessage">Great job saving money!</p>
+            <button class="close-btn" onclick="closeCelebration()">Awesome! 🎉</button>
+        </div>
+    </div>
+
+    
+
+    <div class="popup-overlay hidden" id="popup">
+        <div class="popup-box">
+            <h2>🌟 Spread Kindness Today! 🌟</h2>
+            <p id="welcomeMessage"><em>"Hello, Super Star! 🌈✨ You're amazing just the way you are!"</em></p>
+            
+            <div class="task">
+                <strong id="taskTitle">Your Kindness Mission:</strong><br>
+                <span id="taskDescription">Draw or write about ONE thing that makes you happy and share it with someone!</span> 😊
+            </div>
+            
+            <div class="countdown" id="countdown">Disappearing in 5 seconds...</div>
+            
+            <div class="buttons">
+                <button id="drawBtn">🎨 Start Drawing</button>
+                <button id="jokeBtn">😂 Tell a Joke</button>
+                <button id="skipBtn" class="secondary-btn">⏭ Skip for now</button>
+                <button id="removeBtn" class="secondary-btn">✕ Don't show again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawing Section -->
+    <div class="popup-overlay hidden" id="drawingPopup">
+        <div class="popup-box">
+            <h2>🎨 Draw Something Happy!</h2>
+            <p>Use your mouse to draw below, then show it to a friend or family member!</p>
+            
+            <canvas id="drawingCanvas" width="300" height="200"></canvas>
+            
+            <div class="buttons">
+                <button id="clearBtn">🧹 Clear</button>
+                <button id="doneBtn">✅ I'm Done!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Joke Section -->
+    <div class="popup-overlay hidden" id="jokePopup">
+        <div class="popup-box">
+            <h2>😂 Here's a Joke for You!</h2>
+            <p id="jokeText">Why did the banana go to the doctor? Because it wasn't peeling well! 🍌😆</p>
+            <p>Now tell this joke to someone and make them laugh!</p>
+            
+            <div class="buttons">
+                <button id="newJokeBtn">🔁 New Joke</button>
+                <button id="closeJokeBtn">🎉 Close</button>
+            </div>
+        </div>
+    </div>
+
+
+<script src="script/goals.js"></script>
+<script src="script/prompt.js"></script>
+</body>
+</html>

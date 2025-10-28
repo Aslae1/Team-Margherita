@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ My Magical Wishbox ✨</title>
+
+    <link rel="stylesheet" href="style/nav2.css">
+    <link rel="stylesheet" href="style/wishbox.css">
+  
+</head>
+<body>
+<div class="header2">
+        <a href="landingpage.html" class="logo">Kopila</a>
+        <nav>
+            <ul>
+                <li><a href="3homepage.html">Go back</a></li>
+             
+            </ul>
+        </nav>
+  </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="floating-stars">
+                <div class="star" style="left: 10%; top: 20%; animation-delay: 0s;">⭐</div>
+                <div class="star" style="left: 80%; top: 30%; animation-delay: 1s;">✨</div>
+                <div class="star" style="left: 20%; top: 60%; animation-delay: 2s;">🌟</div>
+                <div class="star" style="left: 70%; top: 70%; animation-delay: 1.5s;">💫</div>
+                <div class="star" style="left: 90%; top: 10%; animation-delay: 0.5s;">⭐</div>
+            </div>
+            <h1>✨ My Magical Wishbox ✨</h1>
+            <p>Add all your dreams and wishes here!</p>
+        </div>
+
+        <div class="content">
+            <!-- Add Wish Section -->
+            <div class="add-wish-section">
+                <h2>🌟 Add a New Wish</h2>
+                <div class="wish-form">
+                    <div class="form-group">
+                        <label>🎁 What do you wish for?</label>
+                        <input type="text" id="wishTitle" placeholder="E.g., LEGO Castle Set">
+                    </div>
+                    <div class="form-group">
+                        <label>💰 How much does it cost?</label>
+                        <input type="number" id="wishPrice" placeholder="Price in ₹">
+                    </div>
+                    <div class="form-group">
+                        <label>📂 Category</label>
+                        <select id="wishCategory">
+                            <option value="">Choose category</option>
+                            <option value="Toys">🧸 Toys</option>
+                            <option value="Games">🎮 Games</option>
+                            <option value="Books">📚 Books</option>
+                            <option value="Sports">⚽ Sports</option>
+                            <option value="Art">🎨 Art & Craft</option>
+                            <option value="Electronics">📱 Electronics</option>
+                            <option value="Clothes">👕 Clothes</option>
+                            <option value="Other">🌟 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>😊 Pick an emoji for your wish</label>
+                        <select id="wishEmoji">
+                            <option value="🎁">🎁 Gift</option>
+                            <option value="🧸">🧸 Teddy</option>
+                            <option value="🎮">🎮 Game</option>
+                            <option value="📚">📚 Book</option>
+                            <option value="🚲">🚲 Bike</option>
+                            <option value="🎨">🎨 Art</option>
+                            <option value="⚽">⚽ Ball</option>
+                            <option value="🎪">🎪 Fun</option>
+                            <option value="🌈">🌈 Rainbow</option>
+                            <option value="🦄">🦄 Unicorn</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>📝 Why do you want this?</label>
+                    <textarea id="wishDescription" placeholder="Tell us why this wish is special to you..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🔥 How important is this wish?</label>
+                    <div class="priority-buttons">
+                        <button class="priority-btn high" onclick="setPriority('high')">🔴 Super Important!</button>
+                        <button class="priority-btn medium" onclick="setPriority('medium')">🟡 Pretty Important</button>
+                        <button class="priority-btn low" onclick="setPriority('low')">🟢 When I Can</button>
+                    </div>
+                </div>
+                <button class="add-btn" onclick="addWish()">✨ Add to My Wishbox! ✨</button>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats" id="statsSection" style="display: none;">
+                <h2>📊 My Wish Stats</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalWishes">0</div>
+                        <div class="stat-label">Total Wishes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">₹<span id="totalValue">0</span></div>
+                        <div class="stat-label">Total Value</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="highPriority">0</div>
+                        <div class="stat-label">High Priority</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="favoriteCategory">-</div>
+                        <div class="stat-label">Favorite Category</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section" id="filterSection" style="display: none;">
+                <button class="filter-btn active" onclick="filterWishes('all')">🌟 All Wishes</button>
+                <button class="filter-btn" onclick="filterWishes('high')">🔴 Super Important</button>
+                <button class="filter-btn" onclick="filterWishes('medium')">🟡 Pretty Important</button>
+                <button class="filter-btn" onclick="filterWishes('low')">🟢 When I Can</button>
+            </div>
+
+            <!-- Wishbox -->
+            <div class="wishbox" id="wishbox">
+                <div class="empty-state">
+                    <div class="emoji">🎁</div>
+                    <h3>Your wishbox is empty!</h3>
+                    <p>Add your first wish above to get started!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="script/wishbox.js"></script>
+</body>
+</html>
